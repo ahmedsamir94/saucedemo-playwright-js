@@ -10,11 +10,11 @@
 
 The document has three parts.
 
-| Part                  | What it answers                                    | Sections      |
-| --------------------- | -------------------------------------------------- | ------------- |
-| Test case description | What is tested, and what is left out               | 2, 3, 4 and 7 |
-| Test strategy         | How it is tested                                   | 6             |
-| Rationale             | Why these tests, and why in this order of priority | 1, 5 and 8    |
+| Part                  | What it answers                                    | Sections                                                                                                                                                                                                 |
+| --------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Test case description | What is tested, and what is left out               | [2. Application under test](#2-application-under-test), [3. Scope](#3-scope), [4. Coverage map](#4-coverage-map), [7. Test case description](#7-test-case-description)                                   |
+| Test strategy         | How it is tested                                   | [6. Test strategy](#6-test-strategy)                                                                                                                                                                     |
+| Rationale             | Why these tests, and why in this order of priority | [1. Purpose and business objective](#1-purpose-and-business-objective), [5. Risks and priorities](#5-risks-and-priorities), [8. Automation approach and rationale](#8-automation-approach-and-rationale) |
 
 ## 1. Purpose and business objective
 
