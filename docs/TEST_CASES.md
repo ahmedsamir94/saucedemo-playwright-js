@@ -2,57 +2,58 @@
 
 Expected results come from the shop itself and from the usual rules of an online shop where the shop states none. Those assumptions are listed in `TEST_DESIGN.md`, section 9.
 
-| Field        | Meaning                                                                                                                                                                                                           |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Priority     | P1 must pass before a release and holds the smoke suite. P2 adds depth. P3 covers checks outside the main path                                                                                                    |
-| Known defect | The case checks the correct behaviour of a feature that is broken today, so one of its assertions is expected to fail. `TEST_DESIGN.md`, section 6, explains how. Each defect is written up in `DEFECT_REPORT.md` |
-| Runs         | How many tests the case produces, one per data row                                                                                                                                                                |
-| Automated in | The test file. Case numbers are part of every test title, so `npx playwright test -g "TC-CART-03"` runs one case                                                                                                  |
+| Field        | Meaning                                                                                                                                                                                                                                                                                            |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Priority     | P1 must pass before a release and holds the smoke suite. P2 adds depth. P3 covers checks outside the main path                                                                                                                                                                                     |
+| Type         | Positive: valid use works. Negative: invalid input or a forbidden action is refused. Edge: a boundary or an unusual but possible situation, for example an empty cart, a value made of spaces or a name in another script. Some data tables also hold edge rows inside a positive or negative case |
+| Known defect | The case checks the correct behaviour of a feature that is broken today, so one of its assertions is expected to fail. `TEST_DESIGN.md`, section 6, explains how. Each defect is written up in `DEFECT_REPORT.md`                                                                                  |
+| Runs         | How many tests the case produces, one per data row                                                                                                                                                                                                                                                 |
+| Automated in | The test file. Case numbers are part of every test title, so `npx playwright test -g "TC-CART-03"` runs one case                                                                                                                                                                                   |
 
 ## Summary
 
-| Case                                                                                                | Title                                                                         | Priority | Type                 | Known defect           |
-| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------- | -------------------- | ---------------------- |
-| [TC-AUTH-01](#tc-auth-01-a-valid-user-signs-in)                                                     | A valid user signs in                                                         | P1       | Positive             | -                      |
-| [TC-AUTH-02](#tc-auth-02-each-wrong-sign-in-shows-its-own-message)                                  | Each wrong sign-in shows its own message                                      | P1       | Negative             | -                      |
-| [TC-AUTH-03](#tc-auth-03-a-signed-out-visitor-cannot-open-any-page-behind-the-sign-in)              | A signed-out visitor cannot open any page behind the sign-in                  | P1       | Negative, security   | -                      |
-| [TC-AUTH-04](#tc-auth-04-ending-the-session-closes-the-shop)                                        | Ending the session closes the shop                                            | P1       | Security             | -                      |
-| [TC-AUTH-05](#tc-auth-05-the-sign-in-error-can-be-closed-and-the-field-marks-go-with-it)            | The sign-in error can be closed and the field marks go with it                | P2       | Negative, usability  | -                      |
-| [TC-CAT-01](#tc-cat-01-the-catalogue-lists-the-six-products-with-name-description-price-and-button) | The catalogue lists the six products with name, description, price and button | P1       | Positive             | -                      |
-| [TC-CAT-02](#tc-cat-02-each-sort-option-orders-the-list)                                            | Each sort option orders the list                                              | P1       | Positive             | -                      |
-| [TC-CAT-03](#tc-cat-03-each-product-page-matches-the-catalogue)                                     | Each product page matches the catalogue                                       | P1       | Positive             | -                      |
-| [TC-CAT-04](#tc-cat-04-every-product-shows-its-own-image-and-the-image-loads)                       | Every product shows its own image and the image loads                         | P1       | Positive             | -                      |
-| [TC-CAT-05](#tc-cat-05-dynamic-catalog-the-spinner-and-lazy-load-pages-show-their-products)         | Dynamic Catalog: the Spinner and Lazy Load pages show their products          | P3       | Positive             | -                      |
-| [TC-CAT-06](#tc-cat-06-dynamic-catalog-the-slider-shows-each-product-and-moves-on-by-itself)        | Dynamic Catalog: the Slider shows each product and moves on by itself         | P3       | Positive             | -                      |
-| [TC-CAT-07](#tc-cat-07-a-product-number-that-does-not-exist-is-not-offered-for-sale)                | A product number that does not exist is not offered for sale                  | P2       | Negative             | DEF-06                 |
-| [TC-CART-01](#tc-cart-01-adding-one-product-updates-the-badge-the-button-and-the-cart)              | Adding one product updates the badge, the button and the cart                 | P1       | Positive             | -                      |
-| [TC-CART-02](#tc-cart-02-adding-every-product-counts-up-to-six-and-keeps-the-order-of-adding)       | Adding every product counts up to six and keeps the order of adding           | P1       | Positive             | -                      |
-| [TC-CART-03](#tc-cart-03-removing-products-counts-down-and-the-badge-disappears-at-zero)            | Removing products counts down and the badge disappears at zero                | P1       | Positive             | -                      |
-| [TC-CART-04](#tc-cart-04-adding-and-removing-on-the-product-page-also-when-opened-from-the-cart)    | Adding and removing on the product page, also when opened from the cart       | P2       | Positive             | -                      |
-| [TC-CART-05](#tc-cart-05-the-cart-survives-a-page-reload-and-continue-shopping)                     | The cart survives a page reload and Continue Shopping                         | P1       | Positive             | -                      |
-| [TC-CART-06](#tc-cart-06-after-logout-the-next-user-starts-with-an-empty-cart)                      | After logout, the next user starts with an empty cart                         | P1       | Security, privacy    | DEF-02                 |
-| [TC-CHK-01](#tc-chk-01-complete-purchase-of-one-product)                                            | Complete purchase of one product                                              | P1       | Positive, end to end | -                      |
-| [TC-CHK-02](#tc-chk-02-tax-is-8--and-total-is-item-total-plus-tax)                                  | Tax is 8 % and Total is item total plus tax                                   | P1       | Positive             | -                      |
-| [TC-CHK-03](#tc-chk-03-the-item-total-is-printed-as-money-with-two-decimals)                        | The item total is printed as money with two decimals                          | P1       | Positive             | DEF-01                 |
-| [TC-CHK-04](#tc-chk-04-each-missing-field-shows-its-own-message)                                    | Each missing field shows its own message                                      | P1       | Negative             | -                      |
-| [TC-CHK-05](#tc-chk-05-blank-spaces-are-not-accepted-as-name-or-postal-code)                        | Blank spaces are not accepted as name or postal code                          | P2       | Negative             | DEF-04                 |
-| [TC-CHK-06](#tc-chk-06-cancel-keeps-the-cart)                                                       | Cancel keeps the cart                                                         | P1       | Positive             | -                      |
-| [TC-CHK-07](#tc-chk-07-checkout-is-not-offered-while-the-cart-is-empty)                             | Checkout is not offered while the cart is empty                               | P1       | Negative             | DEF-03                 |
-| [TC-CHK-08](#tc-chk-08-the-pdf-receipt-shows-the-same-products-amounts-and-customer-as-the-order)   | The PDF receipt shows the same products, amounts and customer as the order    | P3       | Positive             | DEF-16                 |
-| [TC-CHK-09](#tc-chk-09-valid-names-and-postal-codes-from-several-countries-are-accepted)            | Valid names and postal codes from several countries are accepted              | P2       | Positive             | -                      |
-| [TC-CHK-10](#tc-chk-10-the-order-cannot-be-finished-before-the-customer-details-are-entered)        | The order cannot be finished before the customer details are entered          | P2       | Negative             | DEF-11                 |
-| [TC-CHK-11](#tc-chk-11-pressing-enter-in-the-last-field-continues-to-the-overview)                  | Pressing Enter in the last field continues to the overview                    | P2       | Positive, usability  | DEF-12                 |
-| [TC-NAV-01](#tc-nav-01-the-menu-opens-and-closes-and-its-entries-lead-to-the-right-places)          | The menu opens and closes, and its entries lead to the right places           | P2       | Positive             | -                      |
-| [TC-NAV-02](#tc-nav-02-reset-app-state-empties-the-cart-and-restores-every-button)                  | Reset App State empties the cart and restores every button                    | P2       | Positive             | DEF-05                 |
-| [TC-NAV-03](#tc-nav-03-the-footer-links-and-the-copyright-line-are-right)                           | The footer links and the copyright line are right                             | P2       | Positive             | -                      |
-| [TC-USR-01](#tc-usr-01-the-purchase-path-works-for-both-healthy-users)                              | The purchase path works for both healthy users                                | P1       | Positive             | -                      |
-| [TC-USR-02](#tc-usr-02-the-same-checks-catch-the-three-faulty-users)                                | The same checks catch the three faulty users                                  | P2       | Defect detection     | DEF-07, DEF-08, DEF-09 |
-| [TC-USR-03](#tc-usr-03-sign-in-reaches-the-catalogue-within-2-seconds)                              | Sign-in reaches the catalogue within 2 seconds                                | P2       | Speed budget         | DEF-10                 |
-| [TC-ACC-01](#tc-acc-01-no-wcag-22-a-or-aa-violation-is-detected)                                    | No WCAG 2.2 A or AA violation is detected                                     | P3       | Accessibility        | DEF-14, DEF-15         |
-| [TC-ACC-02](#tc-acc-02-a-purchase-can-be-made-with-the-keyboard-only)                               | A purchase can be made with the keyboard only                                 | P3       | Accessibility        | DEF-13                 |
-| [TC-MOB-01](#tc-mob-01-the-purchase-path-works-on-a-phone-sized-screen)                             | The purchase path works on a phone-sized screen                               | P3       | Responsive           | -                      |
+| Case                                                                                                | Title                                                                         | Priority | Type                       | Known defect           |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------- | -------------------------- | ---------------------- |
+| [TC-AUTH-01](#tc-auth-01-a-valid-user-signs-in)                                                     | A valid user signs in                                                         | P1       | Positive                   | -                      |
+| [TC-AUTH-02](#tc-auth-02-each-wrong-sign-in-shows-its-own-message)                                  | Each wrong sign-in shows its own message                                      | P1       | Negative                   | -                      |
+| [TC-AUTH-03](#tc-auth-03-a-signed-out-visitor-cannot-open-any-page-behind-the-sign-in)              | A signed-out visitor cannot open any page behind the sign-in                  | P1       | Negative, security         | -                      |
+| [TC-AUTH-04](#tc-auth-04-ending-the-session-closes-the-shop)                                        | Ending the session closes the shop                                            | P1       | Negative, security         | -                      |
+| [TC-AUTH-05](#tc-auth-05-the-sign-in-error-can-be-closed-and-the-field-marks-go-with-it)            | The sign-in error can be closed and the field marks go with it                | P2       | Negative, usability        | -                      |
+| [TC-CAT-01](#tc-cat-01-the-catalogue-lists-the-six-products-with-name-description-price-and-button) | The catalogue lists the six products with name, description, price and button | P1       | Positive                   | -                      |
+| [TC-CAT-02](#tc-cat-02-each-sort-option-orders-the-list)                                            | Each sort option orders the list                                              | P1       | Positive                   | -                      |
+| [TC-CAT-03](#tc-cat-03-each-product-page-matches-the-catalogue)                                     | Each product page matches the catalogue                                       | P1       | Positive                   | -                      |
+| [TC-CAT-04](#tc-cat-04-every-product-shows-its-own-image-and-the-image-loads)                       | Every product shows its own image and the image loads                         | P1       | Positive                   | -                      |
+| [TC-CAT-05](#tc-cat-05-dynamic-catalog-the-spinner-and-lazy-load-pages-show-their-products)         | Dynamic Catalog: the Spinner and Lazy Load pages show their products          | P3       | Positive                   | -                      |
+| [TC-CAT-06](#tc-cat-06-dynamic-catalog-the-slider-shows-each-product-and-moves-on-by-itself)        | Dynamic Catalog: the Slider shows each product and moves on by itself         | P3       | Positive                   | -                      |
+| [TC-CAT-07](#tc-cat-07-a-product-number-that-does-not-exist-is-not-offered-for-sale)                | A product number that does not exist is not offered for sale                  | P2       | Negative, edge             | DEF-06                 |
+| [TC-CART-01](#tc-cart-01-adding-one-product-updates-the-badge-the-button-and-the-cart)              | Adding one product updates the badge, the button and the cart                 | P1       | Positive                   | -                      |
+| [TC-CART-02](#tc-cart-02-adding-every-product-counts-up-to-six-and-keeps-the-order-of-adding)       | Adding every product counts up to six and keeps the order of adding           | P1       | Positive, edge             | -                      |
+| [TC-CART-03](#tc-cart-03-removing-products-counts-down-and-the-badge-disappears-at-zero)            | Removing products counts down and the badge disappears at zero                | P1       | Positive                   | -                      |
+| [TC-CART-04](#tc-cart-04-adding-and-removing-on-the-product-page-also-when-opened-from-the-cart)    | Adding and removing on the product page, also when opened from the cart       | P2       | Positive                   | -                      |
+| [TC-CART-05](#tc-cart-05-the-cart-survives-a-page-reload-and-continue-shopping)                     | The cart survives a page reload and Continue Shopping                         | P1       | Positive                   | -                      |
+| [TC-CART-06](#tc-cart-06-after-logout-the-next-user-starts-with-an-empty-cart)                      | After logout, the next user starts with an empty cart                         | P1       | Negative, security         | DEF-02                 |
+| [TC-CHK-01](#tc-chk-01-complete-purchase-of-one-product)                                            | Complete purchase of one product                                              | P1       | Positive, end to end       | -                      |
+| [TC-CHK-02](#tc-chk-02-tax-is-8--and-total-is-item-total-plus-tax)                                  | Tax is 8 % and Total is item total plus tax                                   | P1       | Positive                   | -                      |
+| [TC-CHK-03](#tc-chk-03-the-item-total-is-printed-as-money-with-two-decimals)                        | The item total is printed as money with two decimals                          | P1       | Positive, edge             | DEF-01                 |
+| [TC-CHK-04](#tc-chk-04-each-missing-field-shows-its-own-message)                                    | Each missing field shows its own message                                      | P1       | Negative                   | -                      |
+| [TC-CHK-05](#tc-chk-05-blank-spaces-are-not-accepted-as-name-or-postal-code)                        | Blank spaces are not accepted as name or postal code                          | P2       | Negative, edge             | DEF-04                 |
+| [TC-CHK-06](#tc-chk-06-cancel-keeps-the-cart)                                                       | Cancel keeps the cart                                                         | P1       | Positive                   | -                      |
+| [TC-CHK-07](#tc-chk-07-checkout-is-not-offered-while-the-cart-is-empty)                             | Checkout is not offered while the cart is empty                               | P1       | Negative, edge             | DEF-03                 |
+| [TC-CHK-08](#tc-chk-08-the-pdf-receipt-shows-the-same-products-amounts-and-customer-as-the-order)   | The PDF receipt shows the same products, amounts and customer as the order    | P3       | Positive                   | DEF-16                 |
+| [TC-CHK-09](#tc-chk-09-valid-names-and-postal-codes-from-several-countries-are-accepted)            | Valid names and postal codes from several countries are accepted              | P2       | Positive, edge             | -                      |
+| [TC-CHK-10](#tc-chk-10-the-order-cannot-be-finished-before-the-customer-details-are-entered)        | The order cannot be finished before the customer details are entered          | P2       | Negative, edge             | DEF-11                 |
+| [TC-CHK-11](#tc-chk-11-pressing-enter-in-the-last-field-continues-to-the-overview)                  | Pressing Enter in the last field continues to the overview                    | P2       | Positive, edge             | DEF-12                 |
+| [TC-NAV-01](#tc-nav-01-the-menu-opens-and-closes-and-its-entries-lead-to-the-right-places)          | The menu opens and closes, and its entries lead to the right places           | P2       | Positive                   | -                      |
+| [TC-NAV-02](#tc-nav-02-reset-app-state-empties-the-cart-and-restores-every-button)                  | Reset App State empties the cart and restores every button                    | P2       | Positive                   | DEF-05                 |
+| [TC-NAV-03](#tc-nav-03-the-footer-links-and-the-copyright-line-are-right)                           | The footer links and the copyright line are right                             | P2       | Positive                   | -                      |
+| [TC-USR-01](#tc-usr-01-the-purchase-path-works-for-both-healthy-users)                              | The purchase path works for both healthy users                                | P1       | Positive                   | -                      |
+| [TC-USR-02](#tc-usr-02-the-same-checks-catch-the-three-faulty-users)                                | The same checks catch the three faulty users                                  | P2       | Positive, defect detection | DEF-07, DEF-08, DEF-09 |
+| [TC-USR-03](#tc-usr-03-sign-in-reaches-the-catalogue-within-2-seconds)                              | Sign-in reaches the catalogue within 2 seconds                                | P2       | Positive, performance      | DEF-10                 |
+| [TC-ACC-01](#tc-acc-01-no-wcag-22-a-or-aa-violation-is-detected)                                    | No WCAG 2.2 A or AA violation is detected                                     | P3       | Positive, accessibility    | DEF-14, DEF-15         |
+| [TC-ACC-02](#tc-acc-02-a-purchase-can-be-made-with-the-keyboard-only)                               | A purchase can be made with the keyboard only                                 | P3       | Positive, accessibility    | DEF-13                 |
+| [TC-MOB-01](#tc-mob-01-the-purchase-path-works-on-a-phone-sized-screen)                             | The purchase path works on a phone-sized screen                               | P3       | Positive, responsive       | -                      |
 
-38 cases: 20 at P1, 12 at P2 and 6 at P3. 13 of them prove a known defect.
+38 cases: 20 at P1, 12 at P2 and 6 at P3. 28 are positive and 10 are negative, and 8 of them are edge cases. 13 of them prove a known defect.
 
 ## Sign-in and session
 
@@ -78,35 +79,36 @@ Expected results come from the shop itself and from the usual rules of an online
 
 ### TC-AUTH-02 Each wrong sign-in shows its own message
 
-| Field         | Value                                                            |
-| ------------- | ---------------------------------------------------------------- |
-| Priority      | P1                                                               |
-| Type          | Negative                                                         |
-| Technique     | Equivalence classes, decision table                              |
-| Covers        | Sign-in validation and messages                                  |
-| Preconditions | Signed out                                                       |
-| Test data     | The table below, one test per row                                |
-| Runs          | 8 per browser, 9 after the row added live                        |
-| Tags          | `@p1` `@negative`                                                |
-| Automated in  | `tests/auth/login-errors.spec.js`, written live in the recording |
+| Field         | Value                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------- |
+| Priority      | P1                                                                                    |
+| Type          | Negative                                                                              |
+| Technique     | Equivalence classes, decision table                                                   |
+| Covers        | Sign-in validation and messages                                                       |
+| Preconditions | Signed out                                                                            |
+| Test data     | The table below, one test per row                                                     |
+| Runs          | 9 per browser, one per row. The ninth row is added to the data table in the recording |
+| Tags          | `@p1` `@negative`                                                                     |
+| Automated in  | `tests/auth/login-errors.spec.js`, written live in the recording                      |
 
-| Row                   | User name         | Password         | Expected message                                                          |
-| --------------------- | ----------------- | ---------------- | ------------------------------------------------------------------------- |
-| both fields empty     | (empty)           | (empty)          | Epic sadface: Username is required                                        |
-| user name empty       | (empty)           | `secret_sauce`   | Epic sadface: Username is required                                        |
-| password empty        | `standard_user`   | (empty)          | Epic sadface: Password is required                                        |
-| wrong password        | `standard_user`   | `wrong_password` | Epic sadface: Username and password do not match any user in this service |
-| unknown user          | `unknown_user`    | `secret_sauce`   | Epic sadface: Username and password do not match any user in this service |
-| locked-out user       | `locked_out_user` | `secret_sauce`   | Epic sadface: Sorry, this user has been locked out.                       |
-| user name in capitals | `STANDARD_USER`   | `secret_sauce`   | Epic sadface: Username and password do not match any user in this service |
-| password in capitals  | `standard_user`   | `SECRET_SAUCE`   | Epic sadface: Username and password do not match any user in this service |
+| Row                             | User name                       | Password         | Expected message                                                          |
+| ------------------------------- | ------------------------------- | ---------------- | ------------------------------------------------------------------------- |
+| both fields empty               | (empty)                         | (empty)          | Epic sadface: Username is required                                        |
+| user name empty                 | (empty)                         | `secret_sauce`   | Epic sadface: Username is required                                        |
+| password empty                  | `standard_user`                 | (empty)          | Epic sadface: Password is required                                        |
+| wrong password                  | `standard_user`                 | `wrong_password` | Epic sadface: Username and password do not match any user in this service |
+| unknown user                    | `unknown_user`                  | `secret_sauce`   | Epic sadface: Username and password do not match any user in this service |
+| locked-out user                 | `locked_out_user`               | `secret_sauce`   | Epic sadface: Sorry, this user has been locked out.                       |
+| user name in capitals           | `STANDARD_USER`                 | `secret_sauce`   | Epic sadface: Username and password do not match any user in this service |
+| password in capitals            | `standard_user`                 | `SECRET_SAUCE`   | Epic sadface: Username and password do not match any user in this service |
+| user name with a space in front | one space, then `standard_user` | `secret_sauce`   | Epic sadface: Username and password do not match any user in this service |
 
-| Step | Action                                                      | Expected result                                                           |
-| ---- | ----------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 1    | Open the sign-in page                                       | The sign-in form is shown                                                 |
-| 2    | Enter the user name and password of the row and press Login | The message of the row is shown and the user is still on the sign-in page |
+| Step | Action                                                   | Expected result                                                           |
+| ---- | -------------------------------------------------------- | ------------------------------------------------------------------------- |
+| 1    | Open the sign-in page                                    | The sign-in form is shown                                                 |
+| 2    | Enter the user name and password of the row, press Login | The message of the row is shown and the user is still on the sign-in page |
 
-The ninth row, a user name with a space in front, is added live in the recording. It shows that the sign-in does not trim spaces. By contrast, the checkout form accepts a value made of spaces only (DEF-04).
+The first eight rows are prepared in `src/data/users.js`. The ninth row is added there during the recording, to show that a new check costs one row of data. It also shows that the sign-in does not trim spaces. By contrast, the checkout form accepts a value made of spaces only (DEF-04).
 
 ### TC-AUTH-03 A signed-out visitor cannot open any page behind the sign-in
 
@@ -143,7 +145,7 @@ The ninth row, a user name with a space in front, is added live in the recording
 | Field         | Value                                                                                                        |
 | ------------- | ------------------------------------------------------------------------------------------------------------ |
 | Priority      | P1                                                                                                           |
-| Type          | Security                                                                                                     |
+| Type          | Negative, security                                                                                           |
 | Technique     | State transition                                                                                             |
 | Covers        | Logout, the browser Back button, session expiry                                                              |
 | Preconditions | `standard_user` is signed in. The catalogue is open                                                          |
@@ -316,7 +318,7 @@ Each option is chosen after a different one, so a sort list that does nothing fa
 | Field         | Value                                  |
 | ------------- | -------------------------------------- |
 | Priority      | P2                                     |
-| Type          | Negative                               |
+| Type          | Negative, edge                         |
 | Technique     | Error guessing                         |
 | Covers        | Product page with an unknown number    |
 | Preconditions | `standard_user` is signed in           |
@@ -358,7 +360,7 @@ Each option is chosen after a different one, so a sort list that does nothing fa
 | Field         | Value                                                                                                                         |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Priority      | P1                                                                                                                            |
-| Type          | Positive                                                                                                                      |
+| Type          | Positive, edge                                                                                                                |
 | Technique     | Boundary values (empty to full), use case                                                                                     |
 | Covers        | Badge count, order of cart lines                                                                                              |
 | Preconditions | `standard_user` is signed in. The cart is empty                                                                               |
@@ -440,7 +442,7 @@ Each option is chosen after a different one, so a sort list that does nothing fa
 | Field         | Value                                                                   |
 | ------------- | ----------------------------------------------------------------------- |
 | Priority      | P1                                                                      |
-| Type          | Security, privacy                                                       |
+| Type          | Negative, security                                                      |
 | Technique     | Error guessing                                                          |
 | Covers        | Cart and logout, two users on one browser                               |
 | Preconditions | Signed out                                                              |
@@ -520,7 +522,7 @@ Every price ends in .99, so the exact tax always lies 0.52 to 0.92 of a cent abo
 | Field         | Value                                                                  |
 | ------------- | ---------------------------------------------------------------------- |
 | Priority      | P1                                                                     |
-| Type          | Positive                                                               |
+| Type          | Positive, edge                                                         |
 | Technique     | Full combination                                                       |
 | Covers        | How the overview prints the item total                                 |
 | Preconditions | `standard_user` is signed in                                           |
@@ -571,7 +573,7 @@ The shop checks the fields from top to bottom and names the first empty one.
 | Field         | Value                                                                                               |
 | ------------- | --------------------------------------------------------------------------------------------------- |
 | Priority      | P2                                                                                                  |
-| Type          | Negative                                                                                            |
+| Type          | Negative, edge                                                                                      |
 | Technique     | Boundary values                                                                                     |
 | Covers        | Checkout information form                                                                           |
 | Preconditions | `standard_user` is signed in. The cart holds the Backpack. The information step of checkout is open |
@@ -609,7 +611,7 @@ The shop checks the fields from top to bottom and names the first empty one.
 | Field         | Value                                           |
 | ------------- | ----------------------------------------------- |
 | Priority      | P1                                              |
-| Type          | Negative                                        |
+| Type          | Negative, edge                                  |
 | Technique     | Error guessing                                  |
 | Covers        | Checkout button of an empty cart                |
 | Preconditions | `standard_user` is signed in. The cart is empty |
@@ -661,7 +663,7 @@ The receipt prints $57.98 where the screen shows $57.980000000000004 (DEF-01). T
 | Field         | Value                                                                                               |
 | ------------- | --------------------------------------------------------------------------------------------------- |
 | Priority      | P2                                                                                                  |
-| Type          | Positive                                                                                            |
+| Type          | Positive, edge                                                                                      |
 | Technique     | Equivalence classes                                                                                 |
 | Covers        | Checkout information form                                                                           |
 | Preconditions | `standard_user` is signed in. The cart holds the Backpack. The information step of checkout is open |
@@ -688,7 +690,7 @@ These rows guard the fix of DEF-04: rejecting blank input must not reject a spac
 | Field         | Value                                                     |
 | ------------- | --------------------------------------------------------- |
 | Priority      | P2                                                        |
-| Type          | Negative                                                  |
+| Type          | Negative, edge                                            |
 | Technique     | Error guessing                                            |
 | Covers        | Order of the checkout steps                               |
 | Preconditions | `standard_user` is signed in. The cart holds the Backpack |
@@ -708,7 +710,7 @@ These rows guard the fix of DEF-04: rejecting blank input must not reject a spac
 | Field         | Value                                                                                               |
 | ------------- | --------------------------------------------------------------------------------------------------- |
 | Priority      | P2                                                                                                  |
-| Type          | Positive, usability                                                                                 |
+| Type          | Positive, edge                                                                                      |
 | Technique     | Error guessing                                                                                      |
 | Covers        | Enter key in the checkout form                                                                      |
 | Preconditions | `standard_user` is signed in. The cart holds the Backpack. The information step of checkout is open |
@@ -823,7 +825,7 @@ The test checks where the links point without loading the third-party sites. Set
 | Field         | Value                                                                                                       |
 | ------------- | ----------------------------------------------------------------------------------------------------------- |
 | Priority      | P2                                                                                                          |
-| Type          | Defect detection                                                                                            |
+| Type          | Positive, defect detection                                                                                  |
 | Technique     | Seeded defects                                                                                              |
 | Covers        | Users that break on purpose                                                                                 |
 | Preconditions | Signed out                                                                                                  |
@@ -856,7 +858,7 @@ These users are broken by design. The point is to prove that the suite notices a
 | Field         | Value                                                                                                            |
 | ------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Priority      | P2                                                                                                               |
-| Type          | Speed budget                                                                                                     |
+| Type          | Positive, performance                                                                                            |
 | Technique     | Threshold check                                                                                                  |
 | Covers        | Time from pressing Login to the first product on screen                                                          |
 | Preconditions | Signed out                                                                                                       |
@@ -879,7 +881,7 @@ Only the `performance_glitch_user` row fails, on purpose: it takes about five se
 | Field         | Value                                                                                 |
 | ------------- | ------------------------------------------------------------------------------------- |
 | Priority      | P3                                                                                    |
-| Type          | Accessibility                                                                         |
+| Type          | Positive, accessibility                                                               |
 | Technique     | Automated scan with axe                                                               |
 | Covers        | Every page type of the shop                                                           |
 | Preconditions | `standard_user` is signed in, except on the sign-in page                              |
@@ -914,7 +916,7 @@ On the two pages with a known defect, only the rule named in the table may fail.
 | Field         | Value                                                                                                                 |
 | ------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Priority      | P3                                                                                                                    |
-| Type          | Accessibility                                                                                                         |
+| Type          | Positive, accessibility                                                                                               |
 | Technique     | Use case                                                                                                              |
 | Covers        | Tab and Enter on every page of the purchase path                                                                      |
 | Preconditions | Test 1 starts signed out. Tests 2 to 5 start signed in as `standard_user`, tests 3 to 5 with the Backpack in the cart |
@@ -939,7 +941,7 @@ Safari moves the focus only between form fields unless the user turns on full ke
 | Field         | Value                                                                              |
 | ------------- | ---------------------------------------------------------------------------------- |
 | Priority      | P3                                                                                 |
-| Type          | Responsive                                                                         |
+| Type          | Positive, responsive                                                               |
 | Technique     | Use case                                                                           |
 | Covers        | The shop at phone width                                                            |
 | Preconditions | `standard_user` is signed in. The cart is empty. iPhone 15 screen, 393 pixels wide |

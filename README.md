@@ -8,7 +8,7 @@ End-to-end test automation for [SauceDemo](https://www.saucedemo.com), the publi
 
 The suite has 38 written test cases. They cover every page and feature of the shop I could find: sign-in, catalogue, cart, checkout, the PDF receipt, menu, footer, the Dynamic Catalog pages, the six demo users, accessibility and a phone screen. The [coverage map](docs/TEST_DESIGN.md#4-coverage-map) lists each feature next to its case.
 
-Data tables turn one test body into one test per row, so the 38 cases produce about 300 test runs on Chromium, Firefox, WebKit and an iPhone screen. A full run takes under two minutes on my laptop because everything runs in parallel.
+Data tables turn one test body into one test per row, so the 38 cases produce more than 300 test runs on Chromium, Firefox, WebKit and an iPhone screen. A full run takes under two minutes on my laptop because everything runs in parallel.
 
 Testing found 16 defects. Each one is proved by a test and written up in the [defect report](docs/DEFECT_REPORT.md). The three I would fix first:
 
