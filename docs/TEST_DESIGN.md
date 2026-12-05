@@ -237,6 +237,7 @@ A test checks the correct behaviour. Where the shop is wrong today, the test cal
 - No fixed pauses. A lint rule forbids them in tests and page objects, and every assertion waits for the state it expects.
 - Every test runs in its own browser context and prepares its own state, so tests do not depend on each other and run in parallel.
 - After a click that changes page, the test waits for an element that only the new page has.
+- Opening the menu is checked. On a slow machine WebKit can lose a click that arrives while a page is still being painted for the first time, so the menu helper clicks again until the menu is open. I found this in the pipeline, not on my laptop.
 - Time is controlled where it matters. The slider and spinner tests take over the page clock, the receipt test fixes the moment of the order, and the footer test sets another year.
 - On 5 December 2026 I ran the full suite five times in a row. No test changed its result.
 
