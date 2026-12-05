@@ -1,0 +1,38 @@
+{
+  "name": "saucedemo-playwright-js",
+  "version": "1.0.0",
+  "description": "End-to-end test automation for the SauceDemo shop with Playwright Test in JavaScript",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:chromium": "playwright test --project=chromium",
+    "test:headed": "playwright test --project=chromium --headed --workers=1",
+    "test:ui": "playwright test --ui",
+    "test:defects": "playwright test --grep @defect",
+    "report": "playwright show-report",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p jsconfig.json",
+    "trace:check": "node scripts/check-traceability.mjs",
+    "report:execution": "node scripts/execution-report.mjs",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run trace:check"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "eslint": "10.16.0",
+    "eslint-plugin-playwright": "2.12.2",
+    "globals": "17.15.0",
+    "prettier": "3.10.2",
+    "typescript": "5.9.3",
+    "unpdf": "2.2.3"
+  }
+}
