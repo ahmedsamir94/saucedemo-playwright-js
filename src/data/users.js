@@ -70,4 +70,10 @@ export const WRONG_SIGN_INS = [
     password: PASSWORD.toUpperCase(),
     message: MESSAGES.noMatch,
   },
+  {
+    title: 'user name with a space in front',
+    username: ` ${USERS.standard.username}`,
+    password: PASSWORD,
+    message: MESSAGES.noMatch,
+  },
 ];
