@@ -89,7 +89,7 @@ Expected results come from the shop itself and from the usual rules of an online
 | Test data     | The table below, one test per row                                                     |
 | Runs          | 9 per browser, one per row. The ninth row is added to the data table in the recording |
 | Tags          | `@p1` `@negative`                                                                     |
-| Automated in  | `tests/auth/login-errors.spec.js`, written live in the recording                      |
+| Automated in  | `tests/auth/login-errors.spec.js`                                                     |
 
 | Row                             | User name                       | Password         | Expected message                                                          |
 | ------------------------------- | ------------------------------- | ---------------- | ------------------------------------------------------------------------- |
@@ -473,7 +473,7 @@ Each option is chosen after a different one, so a sort list that does nothing fa
 | Test data     | Product: Sauce Labs Backpack ($29.99). Customer: Ahmed, Samir, 12271 |
 | Runs          | 1 per browser and on the phone                                       |
 | Tags          | `@p1` `@smoke`                                                       |
-| Automated in  | `tests/checkout/purchase.spec.js`, written live in the recording     |
+| Automated in  | `tests/checkout/purchase.spec.js`                                    |
 
 | Step | Action                                                     | Expected result                                                                                                                  |
 | ---- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
